@@ -36,3 +36,4 @@ TODO
 * .qmail support or alternative
 * maildrop/procmail support ?
 * switch smeserver-qpsmtpd support to postfix
+* check /usr/sbin/sendmail -> /etc/alternatives/mta -> /usr/sbin/sendmail.postfix upon removal/update of qmail
