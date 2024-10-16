@@ -1,0 +1,24 @@
+{
+    $OUT = '';
+    my $transport = 'transport_maps = hash:/etc/postfix/transport ';
+
+    use esmith::DomainsDB;
+    my $domainsdb = esmith::DomainsDB->open_ro();
+    
+
+
+    for my $domain ($domainsdb->domains)
+    {  
+        my $mail_server = $domain->prop('MailServer')
+                          || $DelegateMailServer
+                          || 'localhost';
+
+        if ( $mail_server ne 'localhost' )
+        {
+           $OUT = "$transport\n";
+        }
+
+    }
+    
+}
+

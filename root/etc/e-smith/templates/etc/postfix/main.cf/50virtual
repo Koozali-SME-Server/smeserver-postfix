@@ -1,0 +1,30 @@
+{
+    $OUT = '';
+    my $virtual = 'virtual_alias_domains = ';
+
+    use esmith::DomainsDB;
+    my $domainsdb = esmith::DomainsDB->open_ro();
+    
+    my $tempstr = '';
+    for my $domain ($domainsdb->domains)
+    {  
+        my $primary = $domain->prop('SystemPrimaryDomain');
+        next if ( $primary eq 'yes' );
+        my $mail_server = $domain->prop('MailServer')
+                          || $DelegateMailServer
+                          || 'localhost';
+
+        next if ( $mail_server ne 'localhost' );
+
+	$emaildomain = $domain->key;
+	$tempstr .= "$emaildomain ";
+    }
+    
+    if ( $tempstr ne '' ) 
+    {
+       $OUT .= "$virtual";
+       $OUT .= "$tempstr\n";
+       $OUT .= "virtual_alias_maps = hash:/etc/postfix/virtual";
+    }
+}
+

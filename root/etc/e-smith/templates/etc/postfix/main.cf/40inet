@@ -1,0 +1,2 @@
+inet_interfaces = loopback-only
+inet_protocols = all

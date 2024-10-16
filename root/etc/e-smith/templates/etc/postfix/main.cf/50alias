@@ -1,0 +1,3 @@
+alias_maps = hash:/etc/aliases
+alias_database = hash:/etc/aliases
+newaliases_path = /usr/bin/newaliases.postfix

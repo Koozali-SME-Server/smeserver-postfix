@@ -19,8 +19,9 @@ AutoReqProv: no
 Koozali SME Server wrapper to configure postfix
 
 %changelog
-* Day MMMM DD YYYY <brianr@koozali.org> 1.0-1.sme
-- Initial code - create RPM [SME:99999]
+* Tue Oct 15 2024 <jpp@koozali.org> 1.0-1.sme
+- Initial code - create RPM [SME: 12737]
+  templates from Stefano Zamboni
 
 %prep
 
