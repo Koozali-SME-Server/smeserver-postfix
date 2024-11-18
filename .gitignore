@@ -1,4 +1,4 @@
 *.rpm
 *.tar.gz
 *.log
-*spec-20*
+*.spec-20**.bak
