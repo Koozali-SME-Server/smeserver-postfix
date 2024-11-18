@@ -1,6 +1,6 @@
 %define name smeserver-postfix
 %define version 1.0
-%define release 1
+%define release 2
 Summary: This is what smeserver-postfix does.
 Name: %{name}
 Version: %{version}
