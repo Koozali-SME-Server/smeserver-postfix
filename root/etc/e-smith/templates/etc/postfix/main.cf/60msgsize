@@ -1,0 +1,7 @@
+{
+  #message_size_limit = 10240000 (default)
+  # our previous default with qmail was 15000000
+  my $MaxMessageSize = $postfix{'MaxMessageSize'} || "15000000"; 
+  $OUT = "message_size_limit = $MaxMessageSize\n";
+}
+

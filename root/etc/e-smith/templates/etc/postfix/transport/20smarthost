@@ -1,0 +1,5 @@
+{
+  my $smarthost = $SMTPSmartHost || "off";
+  $OUT = "";
+  $OUT = "# SME relay smarthost is defined in main.cf relayhost variable" if $SMTPSmartHost ne "off"; 
+}

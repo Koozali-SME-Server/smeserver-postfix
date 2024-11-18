@@ -1,0 +1,5 @@
+{
+# qmail compatibility - instead of +
+# default empty
+}
+recipient_delimiter = -

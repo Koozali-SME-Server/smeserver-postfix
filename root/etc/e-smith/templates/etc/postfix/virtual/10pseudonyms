@@ -1,3 +1,4 @@
+# SME pseudonyms
 {
     my $dms = $DelegateMailServer;
 
@@ -11,16 +12,16 @@
 
     for my $pseudo ($adb->pseudonyms)
     {
-	#next unless ($pseudo->key =~ /@/);
+			#next unless ($pseudo->key =~ /@/);
 
-	my $account = $pseudo->prop("Account");
-	$account = "admin"  and warn $pseudo->prop("Account") . " is not a valid account, default to admin "  unless $adb->get($account);	
-	my $acct = $adb->get($account);
-	if ($acct->prop('type') eq "group")
-	{
-	    $account =~ s/\./:/g;
-	}
+			my $account = $pseudo->prop("Account");
+			$account = "admin"  and warn $pseudo->prop("Account") . " is not a valid account, default to admin "  unless $adb->get($account);	
+			my $acct = $adb->get($account);
+			if ($acct->prop('type') eq "group")
+			{
+					$account =~ s/\./:/g;
+			}
 
-	$OUT .= $pseudo->key . "\t$account\n";
+			$OUT .= $pseudo->key . "\t\t\t$account\n";
     }
 }

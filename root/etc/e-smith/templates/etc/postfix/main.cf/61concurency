@@ -1,0 +1,3 @@
+default_destination_concurrency_limit = { $postfix{'ConcurrencyRemote'} || "20"; }
+local_destination_concurrency_limit = { $postfix{'ConcurrencyLocal'} || "20"; }
+
