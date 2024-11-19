@@ -1,6 +1,6 @@
 %define name smeserver-postfix
 %define version 1.0
-%define release 2
+%define release 3
 Summary: This is what smeserver-postfix does.
 Name: %{name}
 Version: %{version}
@@ -13,6 +13,9 @@ Prefix: %{_prefix}
 BuildArchitectures: noarch
 BuildRequires: e-smith-devtools
 Requires: e-smith-release >= 10.0
+Requires: postfix 
+Requires: postfix-perl-scripts
+Requires: postfix-pcre
 Requires: zsh
 AutoReqProv: no
 
@@ -20,6 +23,10 @@ AutoReqProv: no
 Koozali SME Server wrapper to configure postfix
 
 %changelog
+* Tue Nov 19 2024 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-3.sme
+- add requirements [SME: 12737]
+- add conf-postfix
+
 * Sun Nov 17 2024 <jpp@koozali.org> 1.0-2.sme
 - listen only via sockets
 - use both unix user and virtual users
