@@ -26,7 +26,7 @@ Koozali SME Server wrapper to configure postfix
  config setprop qmail status disabled
  systemctl stop qmail
  signal-event email-update
- dnf install smerserver-postfix
+ dnf install smeserver-postfix
 ```
 
 
@@ -43,7 +43,7 @@ to remove
  config setprop qmail status enabled
  systemctl start qmail
  signal-event email-update
- dnf remove smerserver-postfix
+ dnf remove smeserver-postfix
 ```
 
 
