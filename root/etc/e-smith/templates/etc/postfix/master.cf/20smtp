@@ -1,5 +1,3 @@
-#2525      inet  n       -       n       -       -        smtpd
-# :25 is in use by qpsmtpd
 #smtp      inet  n       -       n       -       -       smtpd
 #smtp      inet  n       -       n       -       1       postscreen
 #smtpd     pass  -       -       n       -       -       smtpd

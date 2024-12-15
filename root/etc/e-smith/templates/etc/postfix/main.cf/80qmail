@@ -1,0 +1,22 @@
+# qmail local delivery{
+
+## alternatively we could set a db with per user delivery
+
+# mailbox_command_maps = hash:/etc/postfix/mailbox_commands
+
+## in /etc/postfix/mailbox_commands
+#  # These users need qmail-local delivery.
+#  johndoe /usr/local/libexec/postqmail-local
+#  janedoe /usr/local/libexec/postqmail-local
+
+###########################################
+# alternatively we could ask dovecot to handle the delivery
+#mailbox_command =  /usr/libexec/dovecot/dovecot-lda  -f "$SENDER" -a "$RECIPIENT" -d "$USER" 
+# then sieve rules are needed
+
+# maildrop or procmail could do to ....
+}
+prepend_delivered_header = file, forward
+mailbox_command = /usr/bin/postqmail-local
+# qmail needs to forward to qmqpd
+qmqpd_authorized_clients = 127.0.0.1

@@ -7,7 +7,7 @@ dotqm=${DOTQMAIL:-.qmail}
 DQHOME=${DQHOME:-$HOME}
 cd $DQHOME
 DEFAULTSPOOL=./Maildir/
-PATH=${PATH}:/usr/sbin:/usr/lib; export PATH
+PATH=${PATH}:/usr/sbin:/usr/lib:/var/qmail/bin; export PATH
 if [ -s $DQHOME/.dotqmailexts ]; then
   while IFS=: read ext home; do
     home=${home/\~\//$HOME/}

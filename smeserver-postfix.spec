@@ -1,6 +1,6 @@
 %define name smeserver-postfix
 %define version 1.0
-%define release 3
+%define release 4
 Summary: This is what smeserver-postfix does.
 Name: %{name}
 Version: %{version}
@@ -17,12 +17,19 @@ Requires: postfix
 Requires: postfix-perl-scripts
 Requires: postfix-pcre
 Requires: zsh
+Requires: smeserver-mini-qmail
 AutoReqProv: no
 
 %description
 Koozali SME Server wrapper to configure postfix
 
 %changelog
+* Sun Dec 15 2024 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-4.sme
+- add mini-qmail as Message delivery agent  [SME: 12737]
+  few other fixes
+  TODO  migrate old qmail properties and change in template
+  TODO catch all non existing recipient / check BCC working
+
 * Tue Nov 19 2024 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-3.sme
 - add requirements [SME: 12737]
 - add conf-postfix

@@ -1,0 +1,4 @@
+# qmail need to test for virtual boxes
+qmail-local unix -       n       n       -       -       pipe 
+  user=$USER argv=/usr/bin/sudo -u $user -H  /usr/bin/postqmail-local ${mailbox} ${extension} ${nexthop} ${sender}
+
