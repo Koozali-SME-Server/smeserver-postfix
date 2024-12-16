@@ -1,0 +1,6 @@
+{
+# we use the value of EmailUnknownUser (default to returntosender)
+return "# we bounce all unknown address $EmailUnknownUser not set or equal to returntosender " unless (defined $EmailUnknownUser and $EmailUnknownUser ne 'returntosender');
+$OUT ="luser_relay = $EmailUnknownUser";
+
+}

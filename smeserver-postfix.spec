@@ -1,6 +1,6 @@
 %define name smeserver-postfix
 %define version 1.0
-%define release 4
+%define release 5
 Summary: This is what smeserver-postfix does.
 Name: %{name}
 Version: %{version}
@@ -24,11 +24,11 @@ AutoReqProv: no
 Koozali SME Server wrapper to configure postfix
 
 %changelog
-* Sun Dec 15 2024 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-4.sme
+* Sun Dec 15 2024 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-5.sme
 - add mini-qmail as Message delivery agent  [SME: 12737]
-  few other fixes
-  TODO  migrate old qmail properties and change in template
-  TODO catch all non existing recipient / check BCC working
+  few other fixes; +x on needed executable files
+  migrate old qmail properties used in postfix
+  catch all non existing recipient / check BCC working
 
 * Tue Nov 19 2024 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-3.sme
 - add requirements [SME: 12737]
@@ -64,10 +64,10 @@ rm -f %{name}-%{version}-filelist
 /sbin/e-smith/genfilelist $RPM_BUILD_ROOT \
   --file /sbin/e-smith/systemd/postfix-reload 'attr(750,root,root)' \
   --file /sbin/e-smith/systemd/postfix-pre 'attr(750,root,root)' \
+  --file /usr/bin/dotqmail  'attr(0554,root,root)' \
+  --file /usr/bin/postqmail-local  'attr(0554,root,root)' \
+  --file /usr/local/bin/seekablepipe 'attr(0554,root,root)' \
 > %{name}-%{version}-filelist
-#echo "%doc COPYING"  >> %{name}-%{version}-filelist
-#--dir <dir> 'attr(755,user,grp)' \
-#--file <file> 'attr(755,root,root)' \
 
 %clean
 cd ..
