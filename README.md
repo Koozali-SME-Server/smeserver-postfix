@@ -58,11 +58,11 @@ DONE
 * check /usr/sbin/sendmail -> /etc/alternatives/mta -> /usr/sbin/sendmail.postfix
 * EmailUnknownUser support use luser_relay. if we had virtual domain we could not use it 
 * migrate and remove qmail properties to postfix
+* make a copy of /var/qmail/control/smtproutes to (su)qpsmtpd/config/smtproutes
 
 TODO
 * remove from smeserver-mail /usr/local/sbin/smtp-auth-proxy.pl
 * migrate and rewrite code for smtp-auth-proxy properties
-* make a copy of /var/qmail/control/smtproutes to (su)qpsmtpd/config/smtproutes
 
 FUTURE
 * .foward support, when/if .qmail support is dropped 
