@@ -4,7 +4,7 @@
     my $display = 0;
     use esmith::DomainsDB;
     my $domainsdb = esmith::DomainsDB->open_ro();
-    for my $domain ($domainsdb->domains)
+    for my $domain ($domainsdb->get_all)
     {  
         my $mail_server = $domain->prop('MailServer')
                           || $DelegateMailServer

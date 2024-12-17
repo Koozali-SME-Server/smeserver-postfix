@@ -6,7 +6,7 @@
     
 
 
-    for my $domain ($domainsdb->domains)
+    for my $domain ($domainsdb->get_all)
     {  
         
         my $mail_server = $domain->prop('MailServer')

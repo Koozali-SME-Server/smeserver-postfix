@@ -1,1 +1,2 @@
 myorigin = $mydomain
+append_at_myorigin = yes

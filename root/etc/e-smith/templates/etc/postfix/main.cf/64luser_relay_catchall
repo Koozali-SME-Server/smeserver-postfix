@@ -1,6 +1,7 @@
 {
-# we use the value of EmailUnknownUser (default to returntosender)
-return "# we bounce all unknown address $EmailUnknownUser not set or equal to returntosender " unless (defined $EmailUnknownUser and $EmailUnknownUser ne 'returntosender');
-$OUT ="luser_relay = $EmailUnknownUser";
-
-}
+ # we use the value of EmailUnknownUser (default to returntosender)
+ # this option night ignore all virtual_maps entries... like pseudonyms and groups in case of virtual domain
+ # see /etc/e-smith/templates//etc/postfix/virtual/95unknownusers
+ #return "# we bounce all unknown address $EmailUnknownUser not set or equal to returntosender " unless (defined $EmailUnknownUser and $EmailUnknownUser ne 'returntosender');
+ #$OUT ="luser_relay = $EmailUnknownUser";
+}# if enabled, we catch all unknown users in virtual 
