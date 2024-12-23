@@ -25,6 +25,6 @@
 					push @members, $user;
 			}
 			my $members = join(' ', @members);
-      $OUT .= "$acct\t\t\t$members\n";
+      $OUT .= "$acct\t\t\t$members\n" if $members;
    }
 }
