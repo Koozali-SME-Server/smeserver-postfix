@@ -1,0 +1,4 @@
+{
+  my $DelayWarningTime = $postfix{'DelayWarningTime'} || "0h";
+  $OUT = "delay_warning_time = $DelayWarningTime\n";
+}
