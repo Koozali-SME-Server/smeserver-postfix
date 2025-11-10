@@ -1,6 +1,6 @@
 %define name smeserver-postfix
 %define version 1.0
-%define release 12
+%define release 13
 Summary: This is what smeserver-postfix does.
 Name: %{name}
 Version: %{version}
@@ -24,6 +24,9 @@ AutoReqProv: no
 Koozali SME Server wrapper to configure postfix
 
 %changelog
+* Sun Nov 09 2025 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-13.sme
+- expand the template and rebuild db file  [SME: 13262]
+
 * Sun Nov 02 2025 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-12.sme
 - template /etc/aliases [SME: 13262]
 - implement postfix delayed delivery notifications [SME: 12854]

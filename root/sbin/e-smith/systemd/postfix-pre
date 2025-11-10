@@ -1,4 +1,5 @@
 #!/bin/bash
+/usr/sbin/e-smith/expand-template /etc/aliases
 /usr/sbin/e-smith/expand-template /etc/postfix/virtual
 /usr/sbin/e-smith/expand-template /etc/postfix/sasl_passwd
 /usr/sbin/e-smith/expand-template /etc/postfix/transport
@@ -13,3 +14,5 @@ chown root:root /etc/postfix/sasl_passwd.db
 /usr/sbin/postmap /etc/postfix/sasl_passwd
 /usr/sbin/postmap /etc/postfix/transport
 /usr/sbin/postmap /etc/postfix/generic
+/usr/libexec/postfix/aliasesdb
+exit 0

@@ -1,10 +1,11 @@
 #!/bin/bash
+/usr/sbin/e-smith/expand-template /etc/aliases
 /usr/sbin/e-smith/expand-template /etc/postfix/virtual
 /usr/sbin/e-smith/expand-template /etc/postfix/sasl_passwd
 /usr/sbin/e-smith/expand-template /etc/postfix/transport
 /usr/sbin/e-smith/expand-template /etc/postfix/generic
-#TODO /usr/sbin/e-smith/expand-template /etc/postfix/main.cf
-#TODO /usr/sbin/e-smith/expand-template /etc/postfix/master.cf
+/usr/sbin/e-smith/expand-template /etc/postfix/main.cf
+/usr/sbin/e-smith/expand-template /etc/postfix/master.cf
 # sensitive file, we want to be sure.
 touch /etc/postfix/sasl_passwd.db
 chmod 0600 /etc/postfix/sasl_passwd.db
