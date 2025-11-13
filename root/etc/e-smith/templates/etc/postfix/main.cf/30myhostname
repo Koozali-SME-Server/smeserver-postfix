@@ -1,1 +1,1 @@
-myhostname = { $SystemName }
+myhostname = {  $qpsmtpd{HeloHost} || "$SystemName.$DomainName" }

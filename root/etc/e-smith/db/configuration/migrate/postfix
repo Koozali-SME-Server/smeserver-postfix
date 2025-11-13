@@ -8,7 +8,20 @@
     $DB->set_prop('postfix', $_ , $value);
  }
 
- # TODO we migrate smtp-auth-proxy ; SMTPSmartHost  Userid  Passwd  PeerPort 
+ # we migrate smtp-auth-proxy ; SMTPSmartHost  Userid  Passwd  PeerPort 
+ if ( defined $SMTPSmartHost &&  ! defined  $postfix{'SMTPSmartHost'} && length $postfix{'SMTPSmartHost'} != 0 ) {
+    $DB->set_prop('postfix', 'SMTPSmartHost' , $SMTPSmartHost);
+ }
+    $DB->get_value_and_delete('SMTPSmartHost');
 
+  # we just ignore and delete Debug Blacklist MD5Patch
+  for  ( qw( Passwd Userid PeerPort status) ) {
+    my $sa = $DB->get('smtp-auth-proxy') or next;
+    next unless defined $DB->get_prop('smtp-auth-proxy',$_);
+    my $value=$DB->get_prop_and_delete('smtp-auth-proxy',$_);
+    my $key= "SMTPSmartHost".ucfirst($_);
+    $DB->set_prop('postfix', $key , $value) if ( ! exists $postfix{$key} || $postfix{$key} != "");
+    $sa->delete() if $_ eq "status";
+ }
 
 }

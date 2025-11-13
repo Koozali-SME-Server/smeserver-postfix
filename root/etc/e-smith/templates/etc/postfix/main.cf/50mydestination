@@ -1,5 +1,5 @@
 # SME Primary domain and host: looks up all recipients in /etc/passwd and /etc/aliases
-mydestination = $myorigin $myhostname $mydomain $myhostname.$mydomain localhost.$mydomain localhost {
+mydestination = $myorigin $myhostname $mydomain {$SystemName} localhost.$mydomain localhost {
    $OUT = " ";
     my $i = 0;
     use esmith::DomainsDB;
@@ -11,6 +11,8 @@ mydestination = $myorigin $myhostname $mydomain $myhostname.$mydomain localhost.
         next if (($d->prop('VirtualMail') || "disabled") eq "enabled");
         next unless (($d->prop('MailServer') || '') eq '');
         next if $domain eq $DomainName;
+        next if $domain eq "$SystemName.$DomainName";
+        next if ( $qpsmtpd{HeloHost} && ($domain eq $qpsmtpd{HeloHost}));
         $OUT .= "$domain ";
     }
 }

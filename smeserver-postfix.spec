@@ -1,6 +1,6 @@
 %define name smeserver-postfix
 %define version 1.0
-%define release 13
+%define release 14
 Summary: This is what smeserver-postfix does.
 Name: %{name}
 Version: %{version}
@@ -24,6 +24,13 @@ AutoReqProv: no
 Koozali SME Server wrapper to configure postfix
 
 %changelog
+* Wed Nov 12 2025 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-14.sme
+- make myorigine more unique [SME: 13284]
+  to avoid a pseudonym matching it and triggering do not list domain 
+  in BOTH mydestination and virtual_alias_domains
+- added support for qpsmtpd{Helohost} as myhostname
+- migrate SMTPSmartHost and smtp-auth-proxy to postfix [SME: 13286]
+
 * Sun Nov 09 2025 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-13.sme
 - expand the template and rebuild db file  [SME: 13262]
 

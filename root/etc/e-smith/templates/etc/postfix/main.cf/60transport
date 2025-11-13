@@ -16,11 +16,11 @@
         }
     }
     $display = 1     if (
-        $SMTPSmartHost
+        $postfix{'SMTPSmartHost'}
         &&
-        ($SMTPSmartHost ne 'off')
+        ($postfix{SMTPSmartHost'} ne 'off')
         &&
-        ($SMTPSmartHost !~ /^\s*$/)
+        ($postfix{SMTPSmartHost'} !~ /^\s*$/)
     );
     $OUT = "$transport\n" if $display eq 1;
 }

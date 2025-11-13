@@ -1,11 +1,12 @@
 ## SME relay outgoing mails to smarthost
 {
-  my $smarthost = $SMTPSmartHost || "off";
-  my $userid = ${'smtp-auth-proxy'}{'Userid'} || "";
-  my $password = ${'smtp-auth-proxy'}{'Passwd'} || "";
-  my $port = ${'smtp-auth-proxy'}{'PeerPort'} || "25";
-  return "#Smarthost disabled" unless $smarthost ne "off";
+  my $smarthost = $postfix{'SMTPSmartHost'} || "off";
+  return "#Smarthost disabled"  if $smarthost eq "off";
+  my $userid = $postfix{'SMTPSmartHostUserid'} || "";
+  my $password = $postfix{'SMTPSmartHostPasswd'} || "";
+  my $port = $postfix{'SMTPSmartHostPeerPort'} || "25";
   $OUT = "relayhost = [$smarthost]:$port\n";
+  return "#Smarthost auth disabled" if ($postfix{'SMTPSmartHostStatus'} || "disabled") eq "disabled";
   if ($userid ne "") 
   {
     $OUT .= "smtp_sasl_password_maps = hash:/etc/postfix/sasl_passwd\n";

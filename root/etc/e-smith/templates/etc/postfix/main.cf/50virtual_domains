@@ -14,8 +14,11 @@
         my $d = $ddb->get($domain);
         next unless (($d->prop('VirtualMail') || "disabled") eq "enabled");
         next unless (($d->prop('MailServer') || '') eq '');
-        $OUT .= "$domain " unless $domain eq $DomainName;
-				$i ++ unless $domain eq $DomainName;;
+        next if $domain eq $DomainName;
+        next if $domain eq "$SystemName.$DomainName";
+        next if ( $qpsmtpd{HeloHost} && ($domain eq $qpsmtpd{HeloHost}));
+        $OUT .= "$domain ";
+        $i ++;
     }
-		$OUT = "# no SME Server Virtual domains configured" unless $i>0;
+    $OUT = "# no SME Server Virtual domains configured" unless $i>0;
 }

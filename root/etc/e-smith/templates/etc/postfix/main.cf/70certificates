@@ -10,8 +10,8 @@ smtp_tls_note_starttls_offer = yes
 # the information in the remote server certificate, and that the remote SMTP server certificate 
 # was issued by a CA that is trusted by the Postfix SMTP client
 }smtp_tls_security_level = {
-  my $smarthost = $SMTPSmartHost || "off";
-  my $userid = ${'smtp-auth-proxy'}{'Userid'} || "";
+  my $smarthost = $postfix{'SMTPSmartHost'} || "off";
+  my $userid = $postfix{'SMTPSmartHostUserid'} || "";
   my $tls_security_level = $postfix{'tls_security_level'} || "may";
   $tls_security_level = "encrypt" if ($smarthost ne "off" && $userid ne "");
   $OUT = $tls_security_level;
