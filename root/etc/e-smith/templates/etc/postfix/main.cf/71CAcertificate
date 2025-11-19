@@ -1,0 +1,2 @@
+smtp_tls_CAfile = /etc/ssl/certs/ca-bundle.trust.crt
+

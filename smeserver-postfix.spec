@@ -1,6 +1,6 @@
 %define name smeserver-postfix
 %define version 1.0
-%define release 15
+%define release 16
 Summary: This is what smeserver-postfix does.
 Name: %{name}
 Version: %{version}
@@ -24,6 +24,9 @@ AutoReqProv: no
 Koozali SME Server wrapper to configure postfix
 
 %changelog
+* Tue Nov 18 2025 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-16.sme
+- set default CA root file [SME: 13312]
+
 * Wed Nov 12 2025 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-15.sme
 - make myorigine more unique [SME: 13284]
   to avoid a pseudonym matching it and triggering do not list domain 
