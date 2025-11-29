@@ -105,7 +105,6 @@ templates2events("/etc/postfix/ssl/postfix.pem", $event);
 # TODO alternative ? event_link("qmail-update-user", $event, "03");
 safe_symlink("reload", "root/etc/e-smith/events/$event/services2adjust/postfix");
 safe_symlink("adjust", "root/etc/e-smith/events/$event/services2adjust/masq");
-safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/smtp-auth-proxy");
 
 #--------------------------------------------------
 # actions for group-create event:
