@@ -1,6 +1,6 @@
 %define name smeserver-postfix
 %define version 1.0
-%define release 17
+%define release 18
 Summary: This is what smeserver-postfix does.
 Name: %{name}
 Version: %{version}
@@ -24,6 +24,12 @@ AutoReqProv: no
 Koozali SME Server wrapper to configure postfix
 
 %changelog
+* Sat Jan 24 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-18.sme
+- fix smtp auth on port 465 requires extra settings [SME: 13406]
+- reject email to ibays [SME: 13407]
+- workaround recipient delimiter [SME: 13263 ]
+- remove users from /etc/aliases [SME: 13262]
+
 * Sat Nov 29 2025 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-17.sme
 - remove smtp-auth-proxy refrence [SME: 13286]
 

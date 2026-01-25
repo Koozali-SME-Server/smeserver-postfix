@@ -1,0 +1,30 @@
+# Strip everything from the first dash to the @ sign
+#/^([^-@]+)-[^@]*@(.*)$/    ${1}@${2}
+{
+# list users with -
+    my $dms = $DelegateMailServer;
+
+    return "# DelegateMailServer is set" if ($dms && ($dms !~ /^\s*$/));
+
+    $OUT = "";
+
+    use esmith::AccountsDB;
+
+    my $adb = esmith::AccountsDB->open_ro or die "Couldn't open AccountsDB";
+    my %dashed;
+    my $remove;
+    for my $user ($adb->users,$adb->pseudonyms,$adb->groups)
+    {
+      
+      $dashed{$user->key}=$user->key if ($user->key =~ /-/);
+      $remove .= "(?!".$user->key.")" if ($user->key =~ /-/);
+    }
+
+    $OUT = '/^'.$remove.'([^-@]+)-[^@]*@(.*)$/    ${1}@${2}'."\n";
+    foreach my $key (keys %dashed )
+    {
+			my $to = ($adb->get($key)->prop("type")  eq "pseudonym")? $adb->get($key)->prop("Account") : $key;
+      $OUT .='/^'.$key.'@(.*)$/    '.$to.'@${1}'."\n";
+      $OUT .='/^'.$key.'[^@]*@(.*)$/    '.$to.'@${1}'."\n";
+    }
+}

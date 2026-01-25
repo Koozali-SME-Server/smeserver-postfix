@@ -1,0 +1,11 @@
+# reject ibays as destination
+{
+   use esmith::AccountsDB;
+   my $adb = esmith::AccountsDB->open_ro or die "Couldn't open AccountsDB";
+
+   for my $ibay ($adb->ibays)
+   {
+      my $acct = $ibay->key;
+      $OUT .= "$acct\@\$myorigin\t\t\terror:5.1.1 User unknown\n" ;
+   }
+}

@@ -13,4 +13,11 @@
     $OUT .= "smtp_sasl_security_options = noanonymous\n";
     $OUT .= "smtp_sasl_auth_enable = yes\n";
   }
+  if ($port eq "465")
+  {
+    # SMTPS wrappermode (TCP port 465) requires setting "smtp_tls_wrappermode = yes", and "smtp_tls_security_level = encrypt" (or stronger)
+    $OUT .= "smtp_tls_wrappermode = yes\n";
+    # 70certificates already defines smtp_tls_security_level
+  }
+
 }

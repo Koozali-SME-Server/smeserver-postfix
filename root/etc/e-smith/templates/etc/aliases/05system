@@ -1,0 +1,16 @@
+{
+    $OUT = "";
+
+    use esmith::AccountsDB;
+
+    my $adb = esmith::AccountsDB->open_ro or die "Couldn't open AccountsDB";
+
+    for my $acct ($adb->get_all_by_prop(type=>"system"))
+    {
+      next if ($acct->key eq "alias");
+      next if ($acct->key eq "shared");
+      next if ($acct->key eq "root");
+      $aliases{$acct->key} = "admin";
+    }
+
+}

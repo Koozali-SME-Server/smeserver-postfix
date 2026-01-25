@@ -1,0 +1,17 @@
+{
+    my $dms = $DelegateMailServer;
+
+    return "# DelegateMailServer is set" if ($dms && ($dms !~ /^\s*$/));
+
+    $OUT = "";
+
+    use esmith::AccountsDB;
+
+    my $adb = esmith::AccountsDB->open_ro or die "Couldn't open AccountsDB";
+
+    for my $user ($adb->users)
+    {
+      next if ($user->key =~ /@/); #<== aliase to emails or catch-all @domain.com are NOT ok in /etc/aliases
+      $aliases{$user->key} = $user->key;
+    }
+}

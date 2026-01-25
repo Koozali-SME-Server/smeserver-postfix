@@ -1,2 +1,2 @@
 # list of all virtual aliases : groups, pseudonyms ...
-virtual_alias_maps = hash:/etc/postfix/virtual
+virtual_alias_maps = hash:/etc/postfix/virtual , pcre:/etc/postfix/virtual_extensions.pcre
