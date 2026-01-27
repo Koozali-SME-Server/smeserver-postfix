@@ -41,6 +41,15 @@ foreach (qw(
 
 }
 
+foreach (qw(
+   ibay-create
+   ibay-modify
+   ibay-delete
+))
+{
+  safe_symlink("reload", "root/etc/e-smith/events/$_/services2adjust/postfix")
+};
+
 #--------------------------------------------------
 # actions for ssl-update event:
 # write config files and create startup link
