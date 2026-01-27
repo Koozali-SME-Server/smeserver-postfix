@@ -13,6 +13,7 @@ foreach (qw(
    master.cf
    transport
    virtual
+   virtual_extensions.pcre
    sasl_passwd
    generic
 ))

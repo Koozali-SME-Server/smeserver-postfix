@@ -1,6 +1,7 @@
 #!/bin/bash
 /usr/sbin/e-smith/expand-template /etc/aliases
 /usr/sbin/e-smith/expand-template /etc/postfix/virtual
+/usr/sbin/e-smith/expand-template /etc/postfix/virtual_extensions.pcre
 /usr/sbin/e-smith/expand-template /etc/postfix/sasl_passwd
 /usr/sbin/e-smith/expand-template /etc/postfix/transport
 /usr/sbin/e-smith/expand-template /etc/postfix/generic
