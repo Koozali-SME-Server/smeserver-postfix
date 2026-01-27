@@ -1,6 +1,6 @@
 %define name smeserver-postfix
 %define version 1.0
-%define release 19
+%define release 20
 Summary: This is what smeserver-postfix does.
 Name: %{name}
 Version: %{version}
@@ -24,6 +24,9 @@ AutoReqProv: no
 Koozali SME Server wrapper to configure postfix
 
 %changelog
+* Tue Jan 27 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-20.sme
+- reject email to ibays [SME: 13407]
+
 * Mon Jan 26 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-19.sme
 - fix MaxMessageSize cannot exceed mailbox_size_limit [SME: 13399]
 - add expand-template for delimiter [SME: 13263 ]
