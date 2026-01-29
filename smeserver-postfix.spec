@@ -1,6 +1,6 @@
 %define name smeserver-postfix
 %define version 1.0
-%define release 21
+%define release 22
 Summary: This is what smeserver-postfix does.
 Name: %{name}
 Version: %{version}
@@ -24,6 +24,9 @@ AutoReqProv: no
 Koozali SME Server wrapper to configure postfix
 
 %changelog
+* Thu Jan 29 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-22.sme
+- add transport_map unconditionnaly [SME: 13407]
+
 * Tue Jan 27 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-21.sme
 - reject email to ibays [SME: 13407]
 - reload postfix for ibays events
