@@ -1,6 +1,6 @@
 %define name smeserver-postfix
 %define version 1.0
-%define release 22
+%define release 23
 Summary: This is what smeserver-postfix does.
 Name: %{name}
 Version: %{version}
@@ -24,6 +24,9 @@ AutoReqProv: no
 Koozali SME Server wrapper to configure postfix
 
 %changelog
+* Thu Jan 29 2026 Brian Read <brianr@koozali.org> 1.0-23.sme
+- fix typo in transport file fragment [SME: 13412]
+
 * Thu Jan 29 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-22.sme
 - add transport_map unconditionnaly [SME: 13407]
 

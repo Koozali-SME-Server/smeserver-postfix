@@ -7,6 +7,6 @@
    for my $ibay ($adb->ibays)
    {
       my $acct = $ibay->key;
-      $OUT .= "$acct\@$myorigin\t\t\terror:5.1.1 uknown user: \"$acct\"\n" ;
+      $OUT .= "$acct\@$myorigin\t\t\terror:5.1.1 unknown user: \"$acct\"\n" ;
    }
 }
