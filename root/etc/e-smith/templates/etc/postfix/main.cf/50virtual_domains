@@ -1,8 +1,9 @@
+# SME virtual delivery : all SME domains
 {
     # SME Server Virtual domains
     # to configure emails for those domains use pseudonyms to point to a unix account.
     # sales@virtualdomain.com -> admin 
-    $OUT = "virtual_alias_domains = ";
+    $OUT = "virtual_alias_domains = \$myhostname \$mydomain $SystemName ";
     my $i = 0;
 
     use esmith::DomainsDB;
@@ -12,13 +13,11 @@
     foreach my $domain ( @domains )
     {
         my $d = $ddb->get($domain);
-        next unless (($d->prop('VirtualMail') || "disabled") eq "enabled");
+        next if (($d->prop('VirtualMail') || "disabled") eq "enabled");
         next unless (($d->prop('MailServer') || '') eq '');
         next if $domain eq $DomainName;
         next if $domain eq "$SystemName.$DomainName";
         next if ( $qpsmtpd{HeloHost} && ($domain eq $qpsmtpd{HeloHost}));
         $OUT .= "$domain ";
-        $i ++;
     }
-    $OUT = "# no SME Server Virtual domains configured" unless $i>0;
 }

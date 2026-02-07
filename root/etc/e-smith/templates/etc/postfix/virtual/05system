@@ -18,7 +18,7 @@ root			admin
       next if ($acct->key eq "alias");
       next if ($acct->key eq "shared");
       next if ($acct->key eq "root");
-      $OUT .= $acct->key . "\t\t\tadmin\n";
+      $OUT .= $acct->key . "\t\t\tadmin\@alias-localdelivery-$SystemName\n";
     }
 
 }

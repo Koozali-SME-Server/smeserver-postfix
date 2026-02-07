@@ -12,8 +12,8 @@
 
     for my $user ($adb->users)
     {
-      #next unless ($pseudo->key =~ /@/); <== aliase to emails or catch-all @domain.com are ok
-      $OUT .= $user->key . "\t\t\t".$user->key."\n";
+      next unless ($user->key =~ /@/);
+      $OUT .= $user->key . "\t\t\t".$user->key."\@alias-localdelivery-$SystemName\n";
     }
 }
 

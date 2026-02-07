@@ -1,0 +1,24 @@
+{
+# mailer-daemon -> postmaster -> root (via /etc/aliases) and also defined as pseudonyms
+# abuse -> root (via /etc/aliases) and also defined as pseudonyms
+# postmaster ->  root  via etc/aliases, and admin via pseudonyms
+# TODO handle qmail user alias
+}
+# SME system users
+/^root@(.*)$/			admin
+{
+    $OUT = "";
+
+    use esmith::AccountsDB;
+
+    my $adb = esmith::AccountsDB->open_ro or die "Couldn't open AccountsDB";
+
+    for my $acct ($adb->get_all_by_prop(type=>"system"))
+    {
+      next if ($acct->key eq "alias");
+      next if ($acct->key eq "shared");
+      next if ($acct->key eq "root");
+      $OUT .= '/^'.$acct->key.'@(.*)$/' . "\t\t\tadmin\@alias-localdelivery-$SystemName\n";
+    }
+
+}

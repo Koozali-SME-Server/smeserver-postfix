@@ -1,18 +1,2 @@
-# SME Primary domain and host: looks up all recipients in /etc/passwd and /etc/aliases
-mydestination = $myorigin $myhostname $mydomain {$SystemName} localhost.$mydomain localhost {
-   $OUT = " ";
-    my $i = 0;
-    use esmith::DomainsDB;
-    my $ddb = esmith::DomainsDB->open_ro;
-    my @domains = map { $_->key } $ddb->get_all_by_prop('type' => 'domain');
-    foreach my $domain ( @domains )
-    {
-        my $d = $ddb->get($domain);
-        next if (($d->prop('VirtualMail') || "disabled") eq "enabled");
-        next unless (($d->prop('MailServer') || '') eq '');
-        next if $domain eq $DomainName;
-        next if $domain eq "$SystemName.$DomainName";
-        next if ( $qpsmtpd{HeloHost} && ($domain eq $qpsmtpd{HeloHost}));
-        $OUT .= "$domain ";
-    }
-}
+# SME local delivery : looks up all recipients in /etc/passwd and /etc/aliases
+mydestination = $myorigin localhost 

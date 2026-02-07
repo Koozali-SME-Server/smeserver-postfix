@@ -1,7 +1,9 @@
+# SME delimiter_extension catch all 
+# this first detect existing username with a - in it
+# if none existing, then consider part after - delimiter_extension as an extension
+{
 # Strip everything from the first dash to the @ sign
 #/^([^-@]+)-[^@]*@(.*)$/    ${1}@${2}
-{
-# list users with -
     my $dms = $DelegateMailServer;
 
     return "# DelegateMailServer is set" if ($dms && ($dms !~ /^\s*$/));
@@ -19,12 +21,14 @@
       $dashed{$user->key}=$user->key if ($user->key =~ /-/);
       $remove .= "(?!".$user->key.")" if ($user->key =~ /-/);
     }
-
-    $OUT = '/^'.$remove.'([^-@]+)-[^@]*@(.*)$/    ${1}@${2}'."\n";
+    # generik catch all, except usernames with - in it; we remove domain as we want to redirect
+    # pseudonyms, groups etc. to another run in virtual table
+    $OUT = '/^'.$remove.'([^-@]+)-[^@]*@(.*)$/    ${1}'."\n";
+    $OUT .= '# here are all the usernames/pseudonyms/groups with - in it'."\n";
     foreach my $key (keys %dashed )
     {
-			my $to = ($adb->get($key)->prop("type")  eq "pseudonym")? $adb->get($key)->prop("Account") : $key;
-      $OUT .='/^'.$key.'@(.*)$/    '.$to.'@${1}'."\n";
-      $OUT .='/^'.$key.'[^@]*@(.*)$/    '.$to.'@${1}'."\n";
+      my $to = ($adb->get($key)->prop("type")  eq "pseudonym")? $adb->get($key)->prop("Account") : $key;
+      $OUT .='/^'.$key.'@(.*)$/    '.$to.'@'."alias-localdelivery-$SystemName\n";
+      $OUT .='/^'.$key.'[^@]*@(.*)$/    '.$to.'@'."alias-localdelivery-$SystemName\n";
     }
 }
