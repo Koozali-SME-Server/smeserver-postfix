@@ -3,7 +3,7 @@
     # SME Server Virtual domains
     # to configure emails for those domains use pseudonyms to point to a unix account.
     # sales@virtualdomain.com -> admin 
-    $OUT = "virtual_alias_domains = \$myhostname \$mydomain $SystemName ";
+    $OUT = "virtual_alias_domains = \$myhostname \$mydomain $SystemName localhost ";
     my $i = 0;
 
     use esmith::DomainsDB;

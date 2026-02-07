@@ -11,7 +11,7 @@
     $OUT = "";
     $myhostname=$qpsmtpd{HeloHost} || "$SystemName.$DomainName";
     
-    $mydomains= "alias-localdelivery-$SystemName|$myhostname|$DomainName|$SystemName";
+    $mydomains= "localhost|alias-localdelivery-$SystemName|$myhostname|$DomainName|$SystemName";
     my $i = 0;
 
     use esmith::DomainsDB;

@@ -1,2 +1,2 @@
 # SME local delivery : looks up all recipients in /etc/passwd and /etc/aliases
-mydestination = $myorigin localhost 
+mydestination = $myorigin

@@ -16,4 +16,3 @@
       $OUT .= '/' . $user->key.'@('.$mydomains.')$/' . "\t\t\t".$user->key."\@alias-localdelivery-$SystemName\n";
     }
 }
-
