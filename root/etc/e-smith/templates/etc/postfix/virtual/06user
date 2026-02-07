@@ -12,7 +12,7 @@
 
     for my $user ($adb->users)
     {
-      next unless ($user->key =~ /@/);
+      next if ($user->key =~ /@/);
       $OUT .= $user->key . "\t\t\t".$user->key."\@alias-localdelivery-$SystemName\n";
     }
 }

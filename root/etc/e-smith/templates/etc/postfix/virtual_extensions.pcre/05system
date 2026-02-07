@@ -5,7 +5,7 @@
 # TODO handle qmail user alias
 }
 # SME system users
-/^root@(.*)$/			admin
+/^root@({$mydomains})$/			admin
 {
     $OUT = "";
 
@@ -18,7 +18,7 @@
       next if ($acct->key eq "alias");
       next if ($acct->key eq "shared");
       next if ($acct->key eq "root");
-      $OUT .= '/^'.$acct->key.'@(.*)$/' . "\t\t\tadmin\@alias-localdelivery-$SystemName\n";
+      $OUT .= '/^'.$acct->key.'@('.$mydomains.')$/' . "\t\t\tadmin\@alias-localdelivery-$SystemName\n";
     }
 
 }

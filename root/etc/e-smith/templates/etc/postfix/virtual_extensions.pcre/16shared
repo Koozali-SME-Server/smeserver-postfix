@@ -2,8 +2,7 @@
 {
     use esmith::AccountsDB;
     my $a = esmith::AccountsDB->open_ro;
-
-    $OUT = '/^shared@(.*)$/'."\t\t\t";
+    $OUT = '/^shared@('.$mydomains.')$/'."\t\t\t";
 
     for my $user ( $a->get('admin'), $a->users )
     {

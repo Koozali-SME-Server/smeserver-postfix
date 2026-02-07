@@ -31,7 +31,7 @@
       }
       else
       {
-			    $OUT .= '/^'.$pseudo->key.'@(.*)$/'."\t\t\t$account\n";
+			    $OUT .= '/^'.$pseudo->key.'@('.$mydomains.')$/'."\t\t\t$account\n";
       }
     }
 }

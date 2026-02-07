@@ -9,6 +9,26 @@
     return "# DelegateMailServer is set" if ($dms && ($dms !~ /^\s*$/));
 
     $OUT = "";
+    $myhostname=$qpsmtpd{HeloHost} || "$SystemName.$DomainName";
+    
+    $mydomains= "alias-localdelivery-$SystemName|$myhostname|$DomainName|$SystemName";
+    my $i = 0;
+
+    use esmith::DomainsDB;
+    my $ddb = esmith::DomainsDB->open_ro;
+    my @domains = map { $_->key } $ddb->get_all_by_prop('type' => 'domain');
+
+    foreach my $domain ( @domains )
+    {
+        my $d = $ddb->get($domain);
+        next if (($d->prop('VirtualMail') || "disabled") eq "enabled");
+        next unless (($d->prop('MailServer') || '') eq '');
+        next if $domain eq $DomainName;
+        next if $domain eq "$SystemName.$DomainName";
+        next if ( $qpsmtpd{HeloHost} && ($domain eq $qpsmtpd{HeloHost}));
+        $mydomains .= "|$domain";
+    }
+
 
     use esmith::AccountsDB;
 
@@ -23,12 +43,12 @@
     }
     # generik catch all, except usernames with - in it; we remove domain as we want to redirect
     # pseudonyms, groups etc. to another run in virtual table
-    $OUT = '/^'.$remove.'([^-@]+)-[^@]*@(.*)$/    ${1}'."\n";
+    $OUT = '/^'.$remove.'([^-@]+)-[^@]*@('.$mydomains.')$/    ${1}'."\n";
     $OUT .= '# here are all the usernames/pseudonyms/groups with - in it'."\n";
     foreach my $key (keys %dashed )
     {
-      my $to = ($adb->get($key)->prop("type")  eq "pseudonym")? $adb->get($key)->prop("Account") : $key;
-      $OUT .='/^'.$key.'@(.*)$/    '.$to.'@'."alias-localdelivery-$SystemName\n";
-      $OUT .='/^'.$key.'[^@]*@(.*)$/    '.$to.'@'."alias-localdelivery-$SystemName\n";
+			my $to = ($adb->get($key)->prop("type")  eq "pseudonym")? $adb->get($key)->prop("Account") : $key;
+      $OUT .='/^'.$key.'@('.$mydomains.')$/    '.$to.'@'."alias-localdelivery-$SystemName\n";
+      $OUT .='/^'.$key.'-[^@]*@('.$mydomains.')$/    '.$to.'@'."alias-localdelivery-$SystemName\n";
     }
 }
