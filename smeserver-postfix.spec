@@ -1,6 +1,6 @@
 %define name smeserver-postfix
 %define version 1.0
-%define release 25
+%define release 26
 Summary: This is what smeserver-postfix does.
 Name: %{name}
 Version: %{version}
@@ -24,6 +24,9 @@ AutoReqProv: no
 Koozali SME Server wrapper to configure postfix
 
 %changelog
+* Mon Feb 09 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-26.sme
+- fix temporary failure for groups with hyphen [SME: 13414]
+
 * Sat Feb 07 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-25.sme
 - fix outgoing emails being filtered by virtual_extensions.pcre [SME: 13414]
 - fix email pseudonym to email pseudonym fails [SME: 10440]

@@ -47,8 +47,9 @@
     $OUT .= '# here are all the usernames/pseudonyms/groups with - in it'."\n";
     foreach my $key (keys %dashed )
     {
-			my $to = ($adb->get($key)->prop("type")  eq "pseudonym")? $adb->get($key)->prop("Account") : $key;
-      $OUT .='/^'.$key.'@('.$mydomains.')$/    '.$to.'@'."alias-localdelivery-$SystemName\n";
-      $OUT .='/^'.$key.'-[^@]*@('.$mydomains.')$/    '.$to.'@'."alias-localdelivery-$SystemName\n";
+      my $to = ($adb->get($key)->prop("type")  eq "pseudonym")? $adb->get($key)->prop("Account") : $key;
+      # groups are already defined further in the file
+      $OUT .='/^'.$key.'@('.$mydomains.')$/    '.$to."\@alias-localdelivery-$SystemName\n" unless ($adb->get($key)->prop("type")  eq "group");
+      $OUT .='/^'.$key.'-[^@]*@('.$mydomains.')$/    '.$to."\@alias-localdelivery-$SystemName\n";
     }
 }
