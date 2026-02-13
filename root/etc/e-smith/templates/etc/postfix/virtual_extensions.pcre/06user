@@ -1,9 +1,7 @@
 # SME users
 {
-    my $dms = $DelegateMailServer;
-
-    return "# DelegateMailServer is set" if ($dms && ($dms !~ /^\s*$/));
-
+    return "#/!\\=============> DelegateMailServer is set" if ($DelegateMailServer && ($DelegateMailServer !~ /^\s*$/));
+    return "#/!\\=============> no virtual domain" if $mydomains =~ /^\s*$/;
     $OUT = "";
 
     use esmith::AccountsDB;

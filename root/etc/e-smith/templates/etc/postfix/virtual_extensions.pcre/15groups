@@ -1,5 +1,7 @@
 # SME groups
 {
+   return "#/!\\=============> DelegateMailServer is set" if ($DelegateMailServer && ($DelegateMailServer !~ /^\s*$/));
+   return "#/!\\=============> no virtual domain" if $mydomains =~ /^\s*$/;
    # inspired from former /etc/e-smith/events/actions/qmail-update-group
    my $adb = esmith::AccountsDB->open_ro or die "Couldn't open AccountsDB";
 

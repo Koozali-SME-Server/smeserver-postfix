@@ -4,9 +4,8 @@
 {
 # Strip everything from the first dash to the @ sign
 #/^([^-@]+)-[^@]*@(.*)$/    ${1}@${2}
-    my $dms = $DelegateMailServer;
 
-    return "# DelegateMailServer is set" if ($dms && ($dms !~ /^\s*$/));
+    return "#/!\\=============> DelegateMailServer is set" if ($DelegateMailServer && ($DelegateMailServer !~ /^\s*$/));
 
     $OUT = "";
     $myhostname=$qpsmtpd{HeloHost} || "$SystemName.$DomainName";
@@ -21,14 +20,15 @@
     foreach my $domain ( @domains )
     {
         my $d = $ddb->get($domain);
-        next if (($d->prop('VirtualMail') || "disabled") eq "enabled");
+        next if (($d->prop('EmailTo')||"") !~ /^\s*$/);
         next unless (($d->prop('MailServer') || '') eq '');
         next if $domain eq $DomainName;
         next if $domain eq "$SystemName.$DomainName";
         next if ( $qpsmtpd{HeloHost} && ($domain eq $qpsmtpd{HeloHost}));
         $mydomains .= "|$domain";
     }
-
+   
+    return "#/!\\=============> no virtual domain" if $mydomains =~ /^\s*$/;
 
     use esmith::AccountsDB;
 

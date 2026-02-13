@@ -1,7 +1,7 @@
 
 {
    # as we have virtualdomains we prefer this over luser_relay
-   return "# we bounce all unknown address $EmailUnknownUser not set or equal to returntosender " unless (defined $EmailUnknownUser and $EmailUnknownUser ne 'returntosender');
+   #return "# we bounce all unknown address $EmailUnknownUser not set or equal to returntosender " unless (defined $EmailUnknownUser and $EmailUnknownUser ne 'returntosender');
    $OUT = "# catch-all\n";
     my $i = 0;
     use esmith::DomainsDB;
@@ -10,11 +10,16 @@
     foreach my $domain ( @domains )
     {
         my $d = $ddb->get($domain);
-        if (($d->prop('VirtualMail') || "disabled") eq "enabled")
+        if (($d->prop('EmailTo') || "") !~ /^\s*$/ )
         {
-            $OUT .= "# disabled by VirtualMail \@$domain  $EmailUnknownUser\n";
+            $OUT .= "\@$domain  ".$d->prop('EmailTo')."\n";
             next;
         }
+        if (defined $EmailUnknownUser and $EmailUnknownUser eq 'returntosender')
+        {
+						$OUT .= "#we bounce all unknown address for $domain\n";
+            next
+        } 
         if  (($d->prop('MailServer') || '') ne '')
         {
             $OUT .= "# disabled by MailServer \@$domain  $EmailUnknownUser\n";

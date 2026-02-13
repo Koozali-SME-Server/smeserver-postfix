@@ -1,7 +1,8 @@
 # SME system users
-/^root@({$mydomains})$/			admin
 {
-    $OUT = "";
+    return "#/!\\=============> DelegateMailServer is set" if ($DelegateMailServer && ($DelegateMailServer !~ /^\s*$/));
+    return "#/!\\=============> no virtual domain" if $mydomains =~ /^\s*$/;
+    $OUT = '/^root@('.$mydomains.')$/     admin'."\n";
 
     use esmith::AccountsDB;
 
