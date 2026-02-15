@@ -1,6 +1,6 @@
 %define name smeserver-postfix
 %define version 1.0
-%define release 27
+%define release 28
 Summary: This is what smeserver-postfix does.
 Name: %{name}
 Version: %{version}
@@ -24,6 +24,9 @@ AutoReqProv: no
 Koozali SME Server wrapper to configure postfix
 
 %changelog
+* Sun Feb 15 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-28.sme
+- fix virtual_extensions.pcre user regex [SME: 13435]
+
 * Fri Feb 13 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-27.sme
 - populate relay_domains if DelegatedMailserver/MailServer defined [SME: 13430]
 - reuse EmailTo as catch all for a domain [SME: 13436]

@@ -11,6 +11,6 @@
     for my $user ($adb->users)
     {
       next if ($user->key =~ /@/); 
-      $OUT .= '/' . $user->key.'@('.$mydomains.')$/' . "\t\t\t".$user->key."\@alias-localdelivery-$SystemName\n";
+      $OUT .= '/^' . $user->key.'@('.$mydomains.')$/' . "\t\t\t".$user->key."\@alias-localdelivery-$SystemName\n";
     }
 }
