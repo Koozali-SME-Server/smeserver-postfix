@@ -1,6 +1,6 @@
 %define name smeserver-postfix
 %define version 1.0
-%define release 29
+%define release 30
 Summary: This is what smeserver-postfix does.
 Name: %{name}
 Version: %{version}
@@ -24,6 +24,9 @@ AutoReqProv: no
 Koozali SME Server wrapper to configure postfix
 
 %changelog
+* Tue Apr 14 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-30.sme
+- better handling of extensions with postqmail-local [SME: 13469]
+
 * Thu Feb 26 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-29.sme
 - populate relay_domains if DelegatedMailserver/MailServer defined [SME: 13430]
 
