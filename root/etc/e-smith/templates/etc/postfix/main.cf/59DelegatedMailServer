@@ -4,7 +4,7 @@ relay_domains = $mydestination  {
     my $ddb = esmith::DomainsDB->open_ro;
     my @domains = map { $_->key } $ddb->get_all_by_prop('type' => 'domain');
 
-    $OUT = "\$myhostname \$mydomain $SystemName localhost" if ($DelegateMailServer && ($DelegateMailServer !~ /^\s*$/)) ;
+    $OUT = "\$myhostname \$mydomain $SystemName localhost " if ($DelegateMailServer && ($DelegateMailServer !~ /^\s*$/)) ;
 
     foreach my $domain ( @domains )
     {

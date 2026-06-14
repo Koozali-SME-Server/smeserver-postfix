@@ -1,1 +1,1 @@
-2bounce_notice_recipient = { $postfix{'DoubleBounceTo'} || "postmaster"; }
+bounce_notice_recipient = { $postfix{'DoubleBounceTo'} || "postmaster"; }
