@@ -4,7 +4,15 @@
   return "#Smarthost disabled"  if $smarthost eq "off";
   my $userid = $postfix{'SMTPSmartHostUserid'} || "";
   my $password = $postfix{'SMTPSmartHostPasswd'} || "";
-  my $port = $postfix{'SMTPSmartHostPeerPort'} || "25";
+  my $port = $postfix{'SMTPSmartHostPeerPort'} || "";
+
+  # cleanup smarthost and 
+  if ( $smarthost =~ s/^(?:\[([^\]]+)\]|([^:\[\]]+)):(\d+)$/$1$2/ ) {
+    $port = $3;
+  }
+  $smarthost =~ s/^\[([^\]]+)\]$/$1/;
+  $port ||= "25";
+
   $OUT = "relayhost = [$smarthost]:$port\n";
   return "#Smarthost auth disabled" if ($postfix{'SMTPSmartHostStatus'} || "disabled") eq "disabled";
   if ($userid ne "") 

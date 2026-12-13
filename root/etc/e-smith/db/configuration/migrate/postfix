@@ -9,10 +9,16 @@
  }
 
  # we migrate smtp-auth-proxy ; SMTPSmartHost  Userid  Passwd  PeerPort 
- if ( defined $SMTPSmartHost &&  ! defined  $postfix{'SMTPSmartHost'} && length $postfix{'SMTPSmartHost'} != 0 ) {
+ if ( defined $SMTPSmartHost && length($SMTPSmartHost) > 0 && (!defined $postfix{'SMTPSmartHost'} || length($postfix{'SMTPSmartHost'}) == 0) ) {
     $DB->set_prop('postfix', 'SMTPSmartHost' , $SMTPSmartHost);
  }
     $DB->get_value_and_delete('SMTPSmartHost');
+
+ # we migrate host:port from SMTPSmartHost to SMTPSmartHost / SMTPSmartHostPeerPort
+ if ( (my $host = $DB->get_prop('postfix', 'SMTPSmartHost') // '') =~ s/^(?:\[([^\]]+)\]|([^:\[\]]+)):(\d+)$/$1$2/ ) {
+    $DB->set_prop('postfix', 'SMTPSmartHost', $host);
+    $DB->set_prop('postfix', 'SMTPSmartHostPeerPort', $3);
+ }
 
   # we just ignore and delete Debug Blacklist MD5Patch
   for  ( qw( Passwd Userid PeerPort status) ) {
