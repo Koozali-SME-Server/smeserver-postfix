@@ -1,6 +1,6 @@
 %define name smeserver-postfix
 %define version 1.0
-%define release 32
+%define release 33
 Summary: This is what smeserver-postfix does.
 Name: %{name}
 Version: %{version}
@@ -24,6 +24,9 @@ AutoReqProv: no
 Koozali SME Server wrapper to configure postfix
 
 %changelog
+* Sun Dec 13 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-33.sme
+- inet_protocols = ipv4 [SME: 13906]
+
 * Sat Dec 12 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-32.sme
 - fix SMTPSmartHost migration [SME: 13910]
   better handling of peerport in main and sasl_passwd

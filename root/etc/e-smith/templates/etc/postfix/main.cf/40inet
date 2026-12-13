@@ -1,2 +1,2 @@
 inet_interfaces = all
-inet_protocols = all
+inet_protocols = ipv4
